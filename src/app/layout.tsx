@@ -2,13 +2,11 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Para Perla — 2026 → 2027",
-  description:
-    "Antes do ano virar, tem uma carta que eu precisava te entregar, Perla.",
+  title: "31 · 12 · 2026",
+  description: "Abre quando tiver um minutinho.",
   openGraph: {
-    title: "Para Perla — 2026 → 2027",
-    description:
-      "Antes do ano virar, tem uma carta que eu precisava te entregar.",
+    title: "31 · 12 · 2026",
+    description: "Abre quando tiver um minutinho.",
     type: "website",
     locale: "pt_BR",
   },
