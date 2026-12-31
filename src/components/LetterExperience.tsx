@@ -63,16 +63,27 @@ export default function LetterExperience() {
   const handleOpen = () => {
     if (isOpening || isVisible) return;
     setIsOpening(true);
-    musicRef.current?.start();
-    skyRef.current?.burst(window.innerWidth / 2, window.innerHeight / 2, 48);
 
+    try {
+      musicRef.current?.start();
+    } catch {
+      // Nunca bloqueia a abertura da carta
+    }
+
+    try {
+      skyRef.current?.burst(window.innerWidth / 2, window.innerHeight / 2, 48);
+    } catch {
+      // Nunca bloqueia a abertura da carta
+    }
+
+    if (openTimerRef.current) clearTimeout(openTimerRef.current);
     openTimerRef.current = setTimeout(() => {
       setIsVisible(true);
       if (overlayRef.current) {
         overlayRef.current.scrollTop = 0;
       }
       setReadProgress(0);
-    }, 900);
+    }, 820);
   };
 
   const handleClose = () => {
@@ -161,9 +172,9 @@ export default function LetterExperience() {
           <div className="envelope-shadow" />
         </div>
 
-        <p className="hint">
+        <button type="button" className="hint-btn" onClick={handleOpen}>
           ✦ Toque no selo para abrir · aumente um pouquinho o som ✦
-        </p>
+        </button>
       </main>
 
       {isVisible && (

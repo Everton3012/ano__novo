@@ -545,9 +545,15 @@ body.modal-open {
   z-index: 2;
 }
 
-.hint {
+.hint,
+.hint-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 12px;
+  font-family: var(--font-inter), sans-serif;
   font-size: 0.82rem;
-  color: rgba(243, 221, 176, 0.76);
+  color: rgba(243, 221, 176, 0.78);
   letter-spacing: 0.08em;
   text-align: center;
   animation: softPulse 2.8s ease-in-out infinite;
