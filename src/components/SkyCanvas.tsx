@@ -101,7 +101,10 @@ const SkyCanvas = forwardRef<SkyCanvasHandle>(function SkyCanvas(_, ref) {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(130, Math.floor((width * height) / 9500));
+      const isMobile = width < 640;
+      const count = isMobile
+        ? Math.min(68, Math.floor((width * height) / 7500))
+        : Math.min(130, Math.floor((width * height) / 9500));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -112,7 +115,7 @@ const SkyCanvas = forwardRef<SkyCanvasHandle>(function SkyCanvas(_, ref) {
         gold: Math.random() > 0.58,
       }));
 
-      motes = Array.from({ length: 24 }, () => ({
+      motes = Array.from({ length: isMobile ? 12 : 24 }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
         r: 1.5 + Math.random() * 2.8,

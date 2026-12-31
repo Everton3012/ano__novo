@@ -26,13 +26,11 @@ export const LETTER_CONFIG = {
   subtituloCarta: "meu primeiro pensamento quando o ano virar",
   /**
    * Música de fundo:
-   * Por padrão, toca a balada romântica de piano e cordas gerada no navegador.
-   * Se quiser usar um MP3 próprio, salve em C:\repositorios\ano__novo\public\musica.mp3
-   * e preencha abaixo: arquivo: "/musica.mp3"
+   * Arquivo MP3 em C:\repositorios\ano__novo\public\photograph.mp3
    */
   musica: {
-    arquivo: "",
-    titulo: "Piano para Perla",
+    arquivo: "/photograph.mp3",
+    titulo: "Photograph",
   },
   /** Três marcos clicáveis no topo da carta */
   marcos: [

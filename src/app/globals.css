@@ -49,7 +49,13 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 100svh;
-  padding: 32px 18px 44px;
+  min-height: 100dvh;
+  padding:
+    max(28px, env(safe-area-inset-top))
+    max(18px, env(safe-area-inset-right))
+    max(76px, calc(env(safe-area-inset-bottom) + 56px))
+    max(18px, env(safe-area-inset-left));
+  touch-action: manipulation;
 }
 
 body.modal-open {
@@ -107,11 +113,11 @@ body.modal-open {
   }
 }
 
-/* Botão elegante de música (canto inferior direito para nunca sobrepor o botão de fechar) */
+/* Botão elegante de música (canto inferior direito com suporte a safe-area no iPhone) */
 .music-toggle {
   position: fixed;
-  bottom: 18px;
-  right: 18px;
+  bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  right: max(18px, calc(env(safe-area-inset-right) + 12px));
   z-index: 45;
   display: inline-flex;
   align-items: center;
@@ -577,8 +583,14 @@ body.modal-open {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 58px 16px 64px;
+  padding:
+    max(44px, calc(env(safe-area-inset-top) + 18px))
+    max(16px, env(safe-area-inset-right))
+    max(96px, calc(env(safe-area-inset-bottom) + 84px))
+    max(16px, env(safe-area-inset-left));
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   background: rgba(8, 10, 18, 0.76);
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
@@ -651,17 +663,18 @@ body.modal-open {
 
 .close-btn {
   position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 34px;
-  height: 34px;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid rgba(148, 113, 53, 0.32);
-  background: rgba(255, 252, 246, 0.9);
+  background: rgba(255, 252, 246, 0.92);
   color: var(--ink-soft);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
+  touch-action: manipulation;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1025,6 +1038,68 @@ body.modal-open {
   max-width: 500px;
 }
 
+.keep-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.save-btn,
+.pdf-btn {
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition:
+    transform 0.22s ease,
+    background 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    color 0.22s ease;
+}
+
+.save-btn {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--wine-dark);
+  border: 1px solid rgba(134, 47, 62, 0.38);
+  box-shadow: 0 6px 16px rgba(87, 27, 38, 0.08);
+}
+
+.save-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #fff;
+  border-color: var(--wine);
+  box-shadow: 0 10px 22px rgba(87, 27, 38, 0.14);
+}
+
+.save-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.pdf-btn {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid rgba(148, 113, 53, 0.34);
+}
+
+.pdf-btn:hover {
+  transform: translateY(-1px);
+  color: var(--wine);
+  border-color: rgba(134, 47, 62, 0.48);
+  background: rgba(255, 255, 255, 0.55);
+}
+
 .refold-btn {
   background: none;
   border: none;
@@ -1033,8 +1108,9 @@ body.modal-open {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
-  padding: 6px 12px;
-  opacity: 0.72;
+  touch-action: manipulation;
+  padding: 10px 14px;
+  opacity: 0.74;
   transition:
     opacity 0.2s ease,
     color 0.2s ease;
@@ -1057,10 +1133,50 @@ body.modal-open {
 }
 
 @media (max-width: 560px) {
+  .stage {
+    gap: 18px;
+  }
+
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    gap: 10px;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    width: 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.72rem, 7.6vw, 2.25rem);
+  }
+
+  .hero-lead {
+    font-size: 1.02rem;
+    padding: 0 6px;
+  }
+
+  .envelope-scene {
+    width: min(330px, 86vw);
+    margin: 10px 0 6px;
+  }
+
+  .wax-seal {
+    width: 64px;
+    height: 64px;
+    font-size: 1.55rem;
+  }
+
+  .hint-btn {
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
   .music-toggle {
-    bottom: 14px;
-    right: 14px;
-    padding: 8px 13px;
+    bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px));
+    right: max(12px, calc(env(safe-area-inset-right) + 8px));
+    padding: 9px 14px;
     font-size: 10px;
   }
 
@@ -1073,7 +1189,12 @@ body.modal-open {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 11px 14px;
+    padding: 12px 15px;
+    min-height: 46px;
+  }
+
+  .milestone-value {
+    font-size: 1.28rem;
   }
 
   .milestone-label {
@@ -1081,14 +1202,120 @@ body.modal-open {
   }
 
   .letter-overlay {
-    padding: 52px 10px 36px;
+    padding:
+      max(20px, calc(env(safe-area-inset-top) + 12px))
+      10px
+      max(92px, calc(env(safe-area-inset-bottom) + 78px));
   }
 
   .paper-sheet {
+    padding: 36px 20px 32px;
+    border-radius: 8px;
     box-shadow:
       0 26px 70px rgba(0, 0, 0, 0.58),
       0 0 0 1px rgba(148, 113, 53, 0.28),
       inset 0 0 0 6px rgba(255, 255, 255, 0.48),
       inset 0 0 0 7px rgba(214, 177, 109, 0.22);
+  }
+
+  .close-btn {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .letter-date {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    padding: 0 28px;
+  }
+
+  .letter-body {
+    font-size: 0.98rem;
+    line-height: 1.84;
+    gap: 22px;
+  }
+
+  .letter-body .drop-cap::first-letter {
+    font-size: 2.95em;
+    margin: 5px 9px 0 0;
+  }
+
+  .scripture-card {
+    padding: 22px 16px 20px;
+  }
+
+  .highlight-quote {
+    padding: 16px 10px;
+  }
+
+  .toast-btn {
+    width: 100%;
+    padding: 15px 20px;
+  }
+
+  .keep-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .save-btn,
+  .pdf-btn {
+    width: 100%;
+    padding: 13px 18px;
+  }
+}
+
+/* Estilo limpo para "Salvar em PDF" / Impressão */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body,
+  html {
+    background: #fbf6ec !important;
+    overflow: visible !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  .sky-canvas,
+  .ambient-glow,
+  .horizon-glow,
+  .music-toggle,
+  .stage,
+  .reading-progress,
+  .close-btn,
+  .milestones-hint,
+  .letter-actions {
+    display: none !important;
+  }
+
+  .letter-overlay {
+    position: static !important;
+    inset: auto !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .paper-sheet {
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: 1px solid rgba(148, 113, 53, 0.35) !important;
+    transform: none !important;
+    padding: 24px 28px !important;
+  }
+
+  .scripture-card,
+  .highlight-quote,
+  .letter-sign {
+    break-inside: avoid;
   }
 }

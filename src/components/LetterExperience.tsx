@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LETTER_CONFIG } from "@/config/letter";
+import { saveLetterImage } from "@/utils/saveLetterImage";
 import SkyCanvas, { type SkyCanvasHandle } from "./SkyCanvas";
 import MusicPlayer, { type MusicPlayerHandle } from "./MusicPlayer";
 
@@ -18,6 +19,9 @@ export default function LetterExperience() {
   const [toasted, setToasted] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
+  const [saveState, setSaveState] = useState<
+    "idle" | "saving" | "saved" | "error"
+  >("idle");
 
   const salutation = LETTER_CONFIG.destinataria.trim()
     ? `Para ${LETTER_CONFIG.destinataria.trim()},`
@@ -107,6 +111,23 @@ export default function LetterExperience() {
     setTimeout(() => {
       setCelebrating(false);
     }, 2400);
+  };
+
+  const handleSaveLetter = async () => {
+    if (saveState === "saving") return;
+    setSaveState("saving");
+    try {
+      await saveLetterImage();
+      setSaveState("saved");
+      setTimeout(() => setSaveState("idle"), 4000);
+    } catch {
+      setSaveState("error");
+      setTimeout(() => setSaveState("idle"), 3500);
+    }
+  };
+
+  const handlePrintPdf = () => {
+    window.print();
   };
 
   return (
@@ -319,12 +340,37 @@ export default function LetterExperience() {
               </div>
             )}
 
+            <div className="keep-actions">
+              <button
+                className="save-btn"
+                type="button"
+                onClick={handleSaveLetter}
+                disabled={saveState === "saving"}
+              >
+                {saveState === "saving"
+                  ? "Preparando lembrança..."
+                  : saveState === "saved"
+                    ? "Carta pronta para guardar ♥"
+                    : saveState === "error"
+                      ? "Tentar salvar novamente"
+                      : "Guardar carta na galeria"}
+              </button>
+
+              <button
+                className="pdf-btn"
+                type="button"
+                onClick={handlePrintPdf}
+              >
+                Salvar em PDF
+              </button>
+            </div>
+
             <button
               className="refold-btn"
               type="button"
               onClick={handleClose}
             >
-              Guardar a carta no envelope
+              Fechar e voltar ao envelope
             </button>
           </div>
         </article>
