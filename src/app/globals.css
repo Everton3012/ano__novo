@@ -490,10 +490,10 @@ body.modal-open {
   justify-content: center;
   color: var(--gold-light);
   font-family: var(--font-cormorant), serif;
-  font-size: 1.75rem;
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: 1.55rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1;
   animation: sealGlow 3.2s ease-in-out infinite;
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),

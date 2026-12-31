@@ -11,18 +11,18 @@ export interface LetterSection {
 }
 
 export const LETTER_CONFIG = {
-  /** Nome dela */
-  destinataria: "Perla",
+  /** Como você chama ela (aparece no topo do envelope e na saudação) */
+  destinataria: "minha princesa",
   /** Sua assinatura no final da carta */
   assinatura: "De Everton",
-  /** Monograma no selo de cera do envelope */
-  seloTexto: "P",
+  /** Símbolo no selo de cera do envelope */
+  seloTexto: "♥",
   /** Data no topo da tela e da carta */
   eyebrow: "31 · 12 · 2026  →  2027",
   dataCarta: "31 de dezembro de 2026 · Véspera da nossa virada",
   /** Frase inicial que aparece espreitando do envelope */
   heroSubtitulo: "desde aquela quarta, 18 de novembro",
-  /** Subtítulo logo abaixo do "Para Perla," */
+  /** Subtítulo logo abaixo do "Para minha princesa," */
   subtituloCarta: "meu primeiro pensamento quando o ano virar",
   /**
    * Música de fundo:
@@ -53,7 +53,7 @@ export const LETTER_CONFIG = {
 
   /** Parágrafo de abertura (com capitular) */
   abertura:
-    "Eu poderia esperar a meia-noite para te mandar uma mensagem comum de Feliz Ano Novo, mas você merece muito mais do que isso, Perla. Posso não poder te dar um abraço e um beijo na virada de hoje, mas saiba de uma coisa: quando o relógio virar para 2027, você vai ser o meu primeiro pensamento.",
+    "Eu poderia esperar a meia-noite para te mandar uma mensagem comum de Feliz Ano Novo, mas você merece muito mais do que isso, meu amor. Posso não poder te dar um abraço e um beijo na virada de hoje, mas saiba de uma coisa: quando o relógio virar para 2027, você vai ser o meu primeiro pensamento.",
 
   /** Seções organizadas para leitura fluida e envolvente */
   secoes: [
@@ -77,7 +77,7 @@ export const LETTER_CONFIG = {
       numeral: "III",
       title: "Sem medo de ser quem somos",
       paragraphs: [
-        "Uma das coisas que eu mais amo nos nossos momentos é a paz de poder ser completamente eu com você. Com você eu posso falar de tudo, brincar, rir das nossas besteiras, ser amoroso sem vergonha e sem medo. A gente pode falar dos nossos sonhos em conjunto e planejar o nosso futuro de coração aberto, sem trava, sem receio.",
+        "Uma das coisas que eu mais amo nos nossos momentos é a paz de poder ser completamente eu com você, minha gatinha. Com você eu posso falar de tudo, brincar, rir das nossas besteiras, ser amoroso sem vergonha e sem medo. A gente pode falar dos nossos sonhos em conjunto e planejar o nosso futuro de coração aberto, sem trava, sem receio.",
         "Quando a gente conversa sobre o que ainda quer viver — sobre futuro, filhos, a família que sonhamos construir — tudo parece fazer sentido. Eu quero realizar os seus sonhos ao seu lado. Quero comemorar o meu aniversário, o seu aniversário, o nosso aniversário, o dos nossos filhos e cada nova data que a vida ainda vai nos dar de presente.",
       ],
     },
@@ -88,7 +88,7 @@ export const LETTER_CONFIG = {
     numeral: "IV",
     title: "O que as palavras não alcançam",
     paragraphs: [
-      "Eu amo estar com você, mas acima de tudo eu amo você, Perla. Há muito tempo eu não sentia algo assim — e, sinceramente, mesmo agora é diferente de tudo o que eu já vivi. Não é algo que dê para colocar inteiro em palavras, porque é grande demais e verdadeiro demais. Mas existe uma passagem que traduz muito bem o que eu vejo em nós e o que eu quero viver com você:",
+      "Eu amo estar com você, mas acima de tudo eu amo você, meu amor. Há muito tempo eu não sentia algo assim — e, sinceramente, mesmo agora é diferente de tudo o que eu já vivi. Não é algo que dê para colocar inteiro em palavras, porque é grande demais e verdadeiro demais. Mas existe uma passagem que traduz muito bem o que eu vejo em nós e o que eu quero viver com você:",
     ],
   },
 
@@ -108,7 +108,7 @@ export const LETTER_CONFIG = {
     "Obrigado por aquela quarta à noite, por aquele sábado, por ontem e por cada segundo ao seu lado. Entrar em 2027 com você na minha vida — e no meu primeiro pensamento da virada — é o melhor começo que eu poderia pedir.",
 
   /** Pós-escrito */
-  ps: "P.S.: Feliz 2027, Perla. Guarde esse abraço e esse beijo que ficaram para depois da virada — assim que eu te ver, eu cobro os dois com juros.",
+  ps: "P.S.: Feliz 2027, minha princesa. Guarde esse abraço e esse beijo que ficaram para depois da virada — assim que eu te ver, eu cobro os dois com juros.",
 
   /** Mensagem ao clicar no botão de brinde */
   mensagemBrinde:

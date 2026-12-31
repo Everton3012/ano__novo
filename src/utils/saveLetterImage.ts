@@ -418,7 +418,7 @@ async function renderLetterToBlob(): Promise<Blob> {
 
 export async function saveLetterImage(): Promise<"shared" | "downloaded"> {
   const blob = await renderLetterToBlob();
-  const fileName = "carta-para-perla-2027.png";
+  const fileName = "carta-para-minha-princesa-2027.png";
   const file = new File([blob], fileName, { type: "image/png" });
 
   // Em celulares (iPhone/Android), abre a folha nativa de compartilhar/salvar na galeria
@@ -438,7 +438,7 @@ export async function saveLetterImage(): Promise<"shared" | "downloaded"> {
   ) {
     try {
       await nav.share({
-        title: "Carta para Perla — 2026 → 2027",
+        title: "Carta para minha princesa — 2026 → 2027",
         text: "Uma lembrança da nossa virada.",
         files: [file],
       });
