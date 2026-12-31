@@ -31,14 +31,15 @@ export default function LetterExperience() {
   }, [isVisible]);
 
   useEffect(() => {
+    if (!isVisible) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isVisible) {
+      if (e.key === "Escape") {
         handleClose();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  });
+  }, [isVisible]);
 
   useEffect(() => {
     return () => {
@@ -165,6 +166,14 @@ export default function LetterExperience() {
         </p>
       </main>
 
+      {isVisible && (
+        <div
+          className="reading-progress"
+          style={{ transform: `scaleX(${readProgress / 100})` }}
+          aria-hidden="true"
+        />
+      )}
+
       <section
         ref={overlayRef}
         className={`letter-overlay${isVisible ? " is-visible" : ""}${
@@ -178,12 +187,6 @@ export default function LetterExperience() {
           if (e.target === e.currentTarget) handleClose();
         }}
       >
-        <div
-          className="reading-progress"
-          style={{ transform: `scaleX(${readProgress / 100})` }}
-          aria-hidden="true"
-        />
-
         <article className="paper-sheet">
           <button
             className="close-btn"

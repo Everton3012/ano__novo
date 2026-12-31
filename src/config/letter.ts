@@ -14,9 +14,9 @@ export const LETTER_CONFIG = {
   /** Nome dela */
   destinataria: "Perla",
   /** Sua assinatura no final da carta */
-  assinatura: "Seu quase namorado",
-  /** Texto do selo de cera no envelope */
-  seloTexto: "99%",
+  assinatura: "De Everton",
+  /** Monograma no selo de cera do envelope */
+  seloTexto: "P",
   /** Data no topo da tela e da carta */
   eyebrow: "31 · 12 · 2026  →  2027",
   dataCarta: "31 de dezembro de 2026 · Véspera da nossa virada",
@@ -26,13 +26,12 @@ export const LETTER_CONFIG = {
   subtituloCarta: "meu primeiro pensamento quando o ano virar",
   /**
    * Música de fundo:
-   * Se quiser tocar um MP3 específico de vocês, salve em:
-   * C:\repositorios\ano__novo\public\musica.mp3
-   * Enquanto não houver arquivo lá, uma balada romântica de piano e cordas
-   * com reverb suave toca automaticamente.
+   * Por padrão, toca a balada romântica de piano e cordas gerada no navegador.
+   * Se quiser usar um MP3 próprio, salve em C:\repositorios\ano__novo\public\musica.mp3
+   * e preencha abaixo: arquivo: "/musica.mp3"
    */
   musica: {
-    arquivo: "/musica.mp3",
+    arquivo: "",
     titulo: "Piano para Perla",
   },
   /** Três marcos clicáveis no topo da carta */
@@ -48,9 +47,9 @@ export const LETTER_CONFIG = {
       note: "No sábado a gente se viu pela primeira vez. Depois disso, nunca mais paramos de dar um jeito de estar juntos.",
     },
     {
-      value: "99%",
-      label: "quase oficial",
-      note: "Já somos 99% namoro — e o 1% que falta eu quero olhar bem nos seus olhos brilhantes pra oficializar.",
+      value: "2027",
+      label: "a nossa virada",
+      note: "Posso não te abraçar na meia-noite de hoje, mas você vai ser o meu primeiro pensamento — e o começo de tudo o que eu quero viver nesse novo ano.",
     },
   ] as Milestone[],
 
@@ -102,9 +101,9 @@ export const LETTER_CONFIG = {
       "“O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha. Não maltrata, não procura seus interesses, não se ira facilmente, não guarda rancor. O amor não se alegra com a injustiça, mas se alegra com a verdade. Tudo sofre, tudo crê, tudo espera, tudo suporta.”",
   },
 
-  /** Citação do 99% namoro */
+  /** Citação em destaque */
   destaque:
-    "“A gente já tem intensidade, carinho e verdade de sobra. Para mim, já é 99% namoro — e eu quero continuar aqui com você até virar 100%, e ainda mais.”",
+    "“A gente já tem intensidade, carinho e verdade de sobra. Eu escolho estar aqui com você, cuidar de você e construir a nossa história, todos os dias.”",
 
   /** Parágrafo de encerramento */
   encerramento:
